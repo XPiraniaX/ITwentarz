@@ -103,7 +103,7 @@ public class ProtokolPdfSerwis {
         podpisy.addCell(podpis("podpis przyjmującego", zwykla));
         dok.add(podpisy);
 
-        Paragraph stopka = new Paragraph("Dokument wygenerowany w Systemie Ewidencji Zasobów Informatycznych", mala);
+        Paragraph stopka = new Paragraph("Dokument wygenerowany w ITwentarz", mala);
         stopka.setSpacingBefore(40);
         stopka.setAlignment(Element.ALIGN_CENTER);
         dok.add(stopka);

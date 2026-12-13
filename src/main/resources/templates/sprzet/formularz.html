@@ -5,7 +5,7 @@
 <div class="uklad">
     <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
     <main class="tresc">
-        <header class="naglowek">
+        <header class="naglowek naglowek-formularza">
             <div>
                 <a th:href="@{/sprzet}" class="okruszek">← Sprzęt</a>
                 <h1 th:text="${sprzet.id == null} ? 'Nowy sprzęt' : 'Edycja: ' + ${sprzet.numerInwentarzowy}">Nowy sprzęt</h1>

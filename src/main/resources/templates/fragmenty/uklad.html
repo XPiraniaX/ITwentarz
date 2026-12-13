@@ -3,15 +3,14 @@
 <head th:fragment="head(tytul)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${tytul} + ' · Ewidencja sprzętu'">Ewidencja sprzętu</title>
+    <title th:text="${tytul} + ' · ITwentarz'">ITwentarz</title>
     <link rel="stylesheet" th:href="@{/css/styl.css}">
 </head>
 <body>
 
 <aside th:fragment="menu" class="menu">
     <a th:href="@{/}" class="logo">
-        <span class="logo-znak">EZ</span>
-        <span class="logo-tekst">Ewidencja<br><small>zasobów IT</small></span>
+        <span class="logo-znak">ITwentarz</span>
     </a>
     <nav>
         <a th:href="@{/}" th:classappend="${sciezka == '/'} ? 'aktywny'">Pulpit</a>

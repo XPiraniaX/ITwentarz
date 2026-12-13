@@ -1,6 +1,6 @@
-# Instrukcja użytkownika
+# ITwentarz — instrukcja użytkownika
 
-System służy administratorowi, który wydaje i odbiera sprzęt od pracowników. Po zalogowaniu (login `admin`, hasło `admin123`) po lewej stronie jest menu: Pulpit, Sprzęt, Pracownicy, Działy, Historia przekazań oraz przycisk **Wydaj sprzęt**.
+ITwentarz służy do ewidencjonowania sprzętu IT oraz rejestrowania jego wydań i zwrotów. Po zalogowaniu (domyślnie login `admin`, hasło `admin123`) po lewej stronie znajduje się menu z logo **ITwentarz**: Pulpit, Sprzęt, Pracownicy, Działy i Historia przekazań, a także przycisk **Wydaj sprzęt**.
 
 ## Pulpit
 

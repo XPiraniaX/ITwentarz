@@ -1,7 +1,7 @@
-# System Ewidencji Zasobów Informatycznych i Wyposażenia Stanowisk
+# ITwentarz
 
-Aplikacja internetowa do ewidencji laptopów, monitorów i akcesoriów oraz ich wydawania i zwrotów.
-Zlecenie ZLEC-5-2026 (temat 12), zespół wykonawcy Inf-Pol, przedmiot Projekt Biznesowy, Politechnika Krakowska.
+Aplikacja internetowa do ewidencji sprzętu IT, pracowników i działów oraz rejestrowania wydań i zwrotów.
+Projekt na zlecenie ZLEC-5-2026 (temat 12), zespół Inf-Pol, przedmiot Projekt Biznesowy, Politechnika Krakowska.
 
 ## Co potrafi
 
@@ -14,7 +14,7 @@ Zlecenie ZLEC-5-2026 (temat 12), zespół wykonawcy Inf-Pol, przedmiot Projekt B
 
 ## Technologia
 
-Java 21, Spring Boot 3.4, Thymeleaf, PostgreSQL 16, Flyway, OpenPDF. Wszystko bezpłatne.
+Java 21, Spring Boot 3.4.1, Thymeleaf, PostgreSQL 16, Flyway, OpenPDF 2.0.3.
 
 ## Instrukcja uruchomienia
 
@@ -62,6 +62,8 @@ Aplikacja działa pod adresem http://localhost:8080
 | --- | --- |
 | admin | admin123 |
 
+To domyślne dane demonstracyjne. Login i hasło można zmienić zmiennymi `ADMIN_LOGIN` i `ADMIN_HASLO`.
+
 ### Ustawienia (opcjonalnie)
 
 Domyślne wartości można zmienić zmiennymi środowiskowymi:
@@ -76,11 +78,13 @@ Domyślne wartości można zmienić zmiennymi środowiskowymi:
 
 ## Testy
 
-Testy działają na osobnej bazie `ewidencja_test` (czyszczonej przed każdym testem):
+Testy używają osobnej bazy `ewidencja_test`, którą czyszczą i budują od nowa. Nie wskazuj tu bazy z danymi, bo zostanie usunięta.
 
 ```sql
 CREATE DATABASE ewidencja_test OWNER ewidencja;
 ```
+
+Adres tej bazy można zmienić zmienną `DB_TEST_URL`.
 
 ```
 mvn test

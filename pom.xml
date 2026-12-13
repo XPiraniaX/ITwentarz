@@ -14,7 +14,7 @@
     <groupId>pl.infpol</groupId>
     <artifactId>ewidencja-sprzetu</artifactId>
     <version>1.0.0</version>
-    <name>System Ewidencji Zasobów Informatycznych</name>
+    <name>ITwentarz</name>
     <description>Zlecenie ZLEC-5-2026, zespół Inf-Pol</description>
 
     <properties>
