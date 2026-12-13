@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Pracownicy')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <h1>Pracownicy</h1>
+            <a th:href="@{/pracownicy/nowy}" class="przycisk">Dodaj pracownika</a>
+        </header>
+        <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
+        <form class="filtry" method="get" th:action="@{/pracownicy}">
+            <input type="search" name="q" th:value="${q}" placeholder="Szukaj po nazwisku, stanowisku lub dziale">
+            <button type="submit" class="przycisk drugorzedny">Szukaj</button>
+        </form>
+        <table class="tabela">
+            <thead><tr><th>Imię i nazwisko</th><th>Dział</th><th>Stanowisko</th><th>E-mail</th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${pracownicy}">
+                <td><a th:href="@{/pracownicy/{id}(id=${p.id})}" th:text="${p.nazwisko} + ' ' + ${p.imie}"></a></td>
+                <td th:text="${p.dzial.nazwa}"></td>
+                <td th:text="${p.stanowisko}"></td>
+                <td class="cichy" th:text="${p.email}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(pracownicy)}"><td colspan="4" class="pusto">Brak pracowników.</td></tr>
+            </tbody>
+        </table>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Historia przekazań')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <h1>Historia przekazań</h1>
+            <a th:href="@{/wydanie}" class="przycisk">Wydaj sprzęt</a>
+        </header>
+        <table class="tabela">
+            <thead><tr><th>Nr protokołu</th><th>Urządzenie</th><th>Pracownik</th><th>Wydano</th><th>Zwrócono</th><th>Stan</th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${operacje}">
+                <td><a class="nr" th:href="@{/przekazania/{id}(id=${p.id})}"
+                       th:text="'P/' + ${p.dataWydania.year} + '/' + ${#numbers.formatInteger(p.id, 5)}"></a></td>
+                <td><span class="nr" th:text="${p.sprzet.numerInwentarzowy}"></span> <span th:text="${p.sprzet.nazwa}"></span></td>
+                <td th:text="${p.pracownik.imieINazwisko}"></td>
+                <td th:text="${#temporals.format(p.dataWydania, 'dd.MM.yyyy')}"></td>
+                <td th:text="${p.aktywne} ? '' : ${#temporals.format(p.dataZwrotu, 'dd.MM.yyyy')}"></td>
+                <td>
+                    <span th:if="${p.aktywne}" class="etykieta wydane">wydane</span>
+                    <span th:unless="${p.aktywne}" th:text="${p.stanPrzyZwrocie.etykieta}"></span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </main>
+</div>
+</body>
+</html>

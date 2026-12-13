@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head(${sprzet.id == null} ? 'Nowy sprzęt' : 'Edycja sprzętu')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <div>
+                <a th:href="@{/sprzet}" class="okruszek">← Sprzęt</a>
+                <h1 th:text="${sprzet.id == null} ? 'Nowy sprzęt' : 'Edycja: ' + ${sprzet.numerInwentarzowy}">Nowy sprzęt</h1>
+            </div>
+        </header>
+        <form th:action="@{/sprzet/zapisz}" th:object="${sprzet}" method="post" class="panel formularz siatka" novalidate>
+            <input type="hidden" th:field="*{id}">
+            <div class="komunikat blad pelna" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+            </div>
+            <div class="komunikat blad pelna" th:if="${#fields.hasErrors('gwarancjaPoZakupie')}" th:errors="*{gwarancjaPoZakupie}"></div>
+
+            <label class="pelna">Nazwa *
+                <input type="text" th:field="*{nazwa}" placeholder="np. Dell Latitude 5440" th:errorclass="bledne">
+                <span class="blad-pola" th:errors="*{nazwa}"></span>
+            </label>
+            <label>Kategoria *
+                <select th:field="*{kategoria}" th:errorclass="bledne">
+                    <option value="">Wybierz</option>
+                    <option th:each="k : ${kategorie}" th:value="${k}" th:text="${k.etykieta}"></option>
+                </select>
+                <span class="blad-pola" th:errors="*{kategoria}"></span>
+            </label>
+            <label>Numer inwentarzowy *
+                <input type="text" th:field="*{numerInwentarzowy}" placeholder="np. INW-2026-071" th:errorclass="bledne">
+                <span class="blad-pola" th:errors="*{numerInwentarzowy}"></span>
+            </label>
+            <label class="pelna">Numer seryjny *
+                <input type="text" th:field="*{numerSeryjny}" th:errorclass="bledne">
+                <span class="blad-pola" th:errors="*{numerSeryjny}"></span>
+            </label>
+            <label>Data zakupu *
+                <input type="date" th:field="*{dataZakupu}" th:errorclass="bledne">
+                <span class="blad-pola" th:errors="*{dataZakupu}"></span>
+            </label>
+            <label>Koniec gwarancji *
+                <input type="date" th:field="*{koniecGwarancji}" th:errorclass="bledne">
+                <span class="blad-pola" th:errors="*{koniecGwarancji}"></span>
+            </label>
+            <div class="pelna przyciski">
+                <button type="submit" class="przycisk">Zapisz</button>
+                <a th:href="${sprzet.id == null} ? @{/sprzet} : @{/sprzet/{id}(id=${sprzet.id})}" class="przycisk drugorzedny">Anuluj</a>
+            </div>
+        </form>
+    </main>
+</div>
+</body>
+</html>

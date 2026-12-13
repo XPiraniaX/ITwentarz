@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Wydanie sprzętu')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek"><h1>Wydanie sprzętu</h1></header>
+        <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
+        <form th:action="@{/wydanie}" method="post" class="panel formularz kroki">
+            <div class="krok">
+                <span class="krok-nr">1</span>
+                <label>Wolne urządzenie
+                    <select name="sprzetId" required>
+                        <option value="">Wybierz urządzenie</option>
+                        <option th:each="s : ${wolne}" th:value="${s.id}" th:selected="${s.id == wybranySprzet}"
+                                th:text="${s.numerInwentarzowy} + ' · ' + ${s.nazwa} + ' (' + ${s.kategoria.etykieta} + ')'"></option>
+                    </select>
+                    <small class="cichy" th:text="'Na liście są tylko wolne urządzenia: ' + ${#lists.size(wolne)}"></small>
+                </label>
+            </div>
+            <div class="krok">
+                <span class="krok-nr">2</span>
+                <label>Pracownik
+                    <select name="pracownikId" required>
+                        <option value="">Wybierz pracownika</option>
+                        <option th:each="p : ${pracownicy}" th:value="${p.id}"
+                                th:text="${p.nazwisko} + ' ' + ${p.imie} + ' · ' + ${p.dzial.nazwa}"></option>
+                    </select>
+                </label>
+            </div>
+            <div class="krok">
+                <span class="krok-nr">3</span>
+                <div>
+                    <button type="submit" class="przycisk">Wydaj i przygotuj protokół</button>
+                    <p class="cichy">Data wydania zapisze się automatycznie.</p>
+                </div>
+            </div>
+        </form>
+    </main>
+</div>
+</body>
+</html>

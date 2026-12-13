@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Sprzęt')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <h1>Sprzęt</h1>
+            <a th:href="@{/sprzet/nowy}" class="przycisk">Dodaj sprzęt</a>
+        </header>
+        <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
+
+        <form class="filtry" method="get" th:action="@{/sprzet}">
+            <input type="search" name="q" th:value="${q}" placeholder="Szukaj po nazwie, numerze inwentarzowym lub seryjnym">
+            <select name="kategoria">
+                <option value="">Wszystkie kategorie</option>
+                <option th:each="k : ${kategorie}" th:value="${k}" th:text="${k.etykieta}"
+                        th:selected="${k == wybranaKategoria}"></option>
+            </select>
+            <select name="status">
+                <option value="">Każdy status</option>
+                <option value="wolne" th:selected="${status == 'wolne'}">Wolne</option>
+                <option value="wydane" th:selected="${status == 'wydane'}">Wydane</option>
+            </select>
+            <button type="submit" class="przycisk drugorzedny">Filtruj</button>
+        </form>
+
+        <p class="cichy" th:text="'Znaleziono: ' + ${#lists.size(wiersze)}"></p>
+
+        <table class="tabela">
+            <thead>
+            <tr><th>Nr inwentarzowy</th><th>Nazwa</th><th>Kategoria</th><th>Nr seryjny</th><th>Gwarancja do</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="w : ${wiersze}">
+                <td><a class="nr" th:href="@{/sprzet/{id}(id=${w.sprzet.id})}" th:text="${w.sprzet.numerInwentarzowy}"></a></td>
+                <td th:text="${w.sprzet.nazwa}"></td>
+                <td th:text="${w.sprzet.kategoria.etykieta}"></td>
+                <td class="nr cichy" th:text="${w.sprzet.numerSeryjny}"></td>
+                <td th:classappend="${!w.sprzet.gwarancjaAktywna} ? 'po-terminie'"
+                    th:text="${#temporals.format(w.sprzet.koniecGwarancji, 'dd.MM.yyyy')}"></td>
+                <td>
+                    <span th:if="${w.wolne}" class="etykieta wolne">wolne</span>
+                    <span th:unless="${w.wolne}" class="etykieta wydane"
+                          th:text="${w.aktywne.pracownik.imieINazwisko}"></span>
+                </td>
+                <td class="akcje">
+                    <a th:if="${w.wolne}" th:href="@{/wydanie(sprzetId=${w.sprzet.id})}">Wydaj</a>
+                    <a th:unless="${w.wolne}" th:href="@{/przekazania/{id}/zwrot(id=${w.aktywne.id})}">Zwrot</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(wiersze)}"><td colspan="7" class="pusto">Brak sprzętu spełniającego kryteria.</td></tr>
+            </tbody>
+        </table>
+    </main>
+</div>
+</body>
+</html>

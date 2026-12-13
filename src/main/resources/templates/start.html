@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Pulpit')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <h1>Pulpit</h1>
+            <a th:href="@{/sprzet/nowy}" class="przycisk drugorzedny">Dodaj sprzęt</a>
+        </header>
+        <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
+
+        <section class="kafle">
+            <a class="kafel" th:href="@{/sprzet}">
+                <span class="liczba" th:text="${wszystkie}">70</span>
+                <span class="opis">urządzeń w ewidencji</span>
+            </a>
+            <a class="kafel kafel-wolne" th:href="@{/sprzet(status='wolne')}">
+                <span class="liczba" th:text="${wolne}">30</span>
+                <span class="opis">wolnych do wydania</span>
+            </a>
+            <a class="kafel kafel-wydane" th:href="@{/sprzet(status='wydane')}">
+                <span class="liczba" th:text="${wydane}">40</span>
+                <span class="opis">wydanych pracownikom</span>
+            </a>
+            <div class="kafel kafel-gwarancja">
+                <span class="liczba" th:text="${gwarancjaKonczySie}">3</span>
+                <span class="opis">gwarancji kończy się w 60 dni</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Ostatnie operacje</h2>
+            <table class="tabela">
+                <thead><tr><th>Operacja</th><th>Urządzenie</th><th>Pracownik</th><th>Data</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${operacje}">
+                    <td>
+                        <span th:if="${p.aktywne}" class="etykieta wydane">wydanie</span>
+                        <span th:unless="${p.aktywne}" class="etykieta wolne">zwrot</span>
+                    </td>
+                    <td><a th:href="@{/sprzet/{id}(id=${p.sprzet.id})}"><span class="nr" th:text="${p.sprzet.numerInwentarzowy}"></span> <span th:text="${p.sprzet.nazwa}"></span></a></td>
+                    <td th:text="${p.pracownik.imieINazwisko}"></td>
+                    <td th:text="${#temporals.format(p.aktywne ? p.dataWydania : p.dataZwrotu, 'dd.MM.yyyy HH:mm')}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head(${sprzet.numerInwentarzowy})}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <div>
+                <a th:href="@{/sprzet}" class="okruszek">← Sprzęt</a>
+                <h1 th:text="${sprzet.nazwa}">Nazwa</h1>
+            </div>
+            <div class="przyciski">
+                <a th:href="@{/sprzet/{id}/edycja(id=${sprzet.id})}" class="przycisk drugorzedny">Edytuj</a>
+                <a th:if="${aktywne == null}" th:href="@{/wydanie(sprzetId=${sprzet.id})}" class="przycisk">Wydaj</a>
+                <a th:if="${aktywne != null}" th:href="@{/przekazania/{id}/zwrot(id=${aktywne.id})}" class="przycisk">Zarejestruj zwrot</a>
+            </div>
+        </header>
+        <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
+
+        <div class="dwie-kolumny">
+            <section class="panel metryczka">
+                <div class="tabliczka">
+                    <span class="tabliczka-nr" th:text="${sprzet.numerInwentarzowy}">INW</span>
+                    <span class="tabliczka-sn" th:text="'S/N ' + ${sprzet.numerSeryjny}">SN</span>
+                </div>
+                <dl>
+                    <dt>Kategoria</dt><dd th:text="${sprzet.kategoria.etykieta}"></dd>
+                    <dt>Data zakupu</dt><dd th:text="${#temporals.format(sprzet.dataZakupu, 'dd.MM.yyyy')}"></dd>
+                    <dt>Koniec gwarancji</dt>
+                    <dd th:classappend="${!sprzet.gwarancjaAktywna} ? 'po-terminie'"
+                        th:text="${#temporals.format(sprzet.koniecGwarancji, 'dd.MM.yyyy')} + (${sprzet.gwarancjaAktywna} ? '' : ' (wygasła)')"></dd>
+                </dl>
+            </section>
+            <section class="panel status-panel" th:classappend="${aktywne == null} ? 'jest-wolne' : 'jest-wydane'">
+                <h2>Aktualny użytkownik</h2>
+                <div th:if="${aktywne == null}">
+                    <p class="duzy">Urządzenie jest wolne</p>
+                    <p class="cichy">Można je wydać pracownikowi.</p>
+                </div>
+                <div th:if="${aktywne != null}">
+                    <p class="duzy"><a th:href="@{/pracownicy/{id}(id=${aktywne.pracownik.id})}" th:text="${aktywne.pracownik.imieINazwisko}"></a></p>
+                    <p class="cichy" th:text="${aktywne.pracownik.dzial.nazwa} + ', od ' + ${#temporals.format(aktywne.dataWydania, 'dd.MM.yyyy')}"></p>
+                    <a th:href="@{/przekazania/{id}/protokol.pdf(id=${aktywne.id})}" target="_blank">Protokół przekazania (PDF)</a>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel">
+            <h2>Historia przekazań i zwrotów</h2>
+            <ol class="os-czasu" th:unless="${#lists.isEmpty(historia)}">
+                <li th:each="p : ${historia}" th:classappend="${p.aktywne} ? 'trwa'">
+                    <div class="os-daty">
+                        <span th:text="${#temporals.format(p.dataWydania, 'dd.MM.yyyy')}"></span>
+                        <span class="cichy" th:text="${p.aktywne} ? 'nadal u pracownika' : 'do ' + ${#temporals.format(p.dataZwrotu, 'dd.MM.yyyy')}"></span>
+                    </div>
+                    <div class="os-opis">
+                        <strong th:text="${p.pracownik.imieINazwisko}"></strong>
+                        <span class="cichy" th:text="${p.pracownik.dzial.nazwa}"></span>
+                        <span th:if="${!p.aktywne}" class="etykieta"
+                              th:classappend="${p.stanPrzyZwrocie.name() == 'SPRAWNE'} ? 'wolne' : 'uwaga'"
+                              th:text="${p.stanPrzyZwrocie.etykieta}"></span>
+                        <span th:if="${p.uwagi}" class="cichy" th:text="'„' + ${p.uwagi} + '”'"></span>
+                    </div>
+                    <a class="os-link" th:href="@{/przekazania/{id}(id=${p.id})}">szczegóły</a>
+                </li>
+            </ol>
+            <p th:if="${#lists.isEmpty(historia)}" class="pusto">To urządzenie nie było jeszcze wydawane.</p>
+        </section>
+    </main>
+</div>
+</body>
+</html>

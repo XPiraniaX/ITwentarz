@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head(${pracownik.imieINazwisko})}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <div>
+                <a th:href="@{/pracownicy}" class="okruszek">← Pracownicy</a>
+                <h1 th:text="${pracownik.imieINazwisko}"></h1>
+                <p class="cichy" th:text="${pracownik.dzial.nazwa} + (${pracownik.stanowisko} != null ? ', ' + ${pracownik.stanowisko} : '')"></p>
+            </div>
+            <a th:href="@{/pracownicy/{id}/edycja(id=${pracownik.id})}" class="przycisk drugorzedny">Edytuj</a>
+        </header>
+        <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
+        <section class="panel">
+            <h2>Sprzęt pracownika</h2>
+            <table class="tabela">
+                <thead><tr><th>Urządzenie</th><th>Wydano</th><th>Zwrócono</th><th>Stan</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${historia}">
+                    <td><a th:href="@{/sprzet/{id}(id=${p.sprzet.id})}"><span class="nr" th:text="${p.sprzet.numerInwentarzowy}"></span> <span th:text="${p.sprzet.nazwa}"></span></a></td>
+                    <td th:text="${#temporals.format(p.dataWydania, 'dd.MM.yyyy')}"></td>
+                    <td th:text="${p.aktywne} ? '' : ${#temporals.format(p.dataZwrotu, 'dd.MM.yyyy')}"></td>
+                    <td>
+                        <span th:if="${p.aktywne}" class="etykieta wydane">ma urządzenie</span>
+                        <span th:unless="${p.aktywne}" th:text="${p.stanPrzyZwrocie.etykieta}"></span>
+                    </td>
+                    <td class="akcje">
+                        <a th:if="${p.aktywne}" th:href="@{/przekazania/{id}/zwrot(id=${p.id})}">Zwrot</a>
+                        <a th:href="@{/przekazania/{id}/protokol.pdf(id=${p.id})}" target="_blank">PDF</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(historia)}"><td colspan="5" class="pusto">Pracownik nie dostał jeszcze żadnego sprzętu.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

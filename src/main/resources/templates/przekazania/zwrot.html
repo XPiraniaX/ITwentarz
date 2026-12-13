@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Zwrot sprzętu')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <div>
+                <a th:href="@{/sprzet/{id}(id=${p.sprzet.id})}" class="okruszek">← Wróć do urządzenia</a>
+                <h1>Zwrot sprzętu</h1>
+            </div>
+        </header>
+        <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
+        <section class="panel podsumowanie">
+            <span class="nr" th:text="${p.sprzet.numerInwentarzowy}"></span>
+            <strong th:text="${p.sprzet.nazwa}"></strong>
+            <span class="cichy" th:text="'zwraca: ' + ${p.pracownik.imieINazwisko} + ', wydano ' + ${#temporals.format(p.dataWydania, 'dd.MM.yyyy')}"></span>
+        </section>
+        <form th:action="@{/przekazania/{id}/zwrot(id=${p.id})}" method="post" class="panel formularz">
+            <fieldset class="stany">
+                <legend>Stan urządzenia *</legend>
+                <label th:each="s : ${stany}" class="stan">
+                    <input type="radio" name="stan" th:value="${s}" required th:checked="${s.name() == 'SPRAWNE'}">
+                    <span th:text="${s.etykieta}"></span>
+                </label>
+            </fieldset>
+            <label>Uwagi
+                <textarea name="uwagi" rows="3" maxlength="500" placeholder="np. rysy na obudowie, brak ładowarki"></textarea>
+            </label>
+            <div class="przyciski">
+                <button type="submit" class="przycisk">Zapisz zwrot</button>
+                <a th:href="@{/sprzet/{id}(id=${p.sprzet.id})}" class="przycisk drugorzedny">Anuluj</a>
+            </div>
+        </form>
+    </main>
+</div>
+</body>
+</html>

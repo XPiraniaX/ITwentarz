@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(tytul)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${tytul} + ' · Ewidencja sprzętu'">Ewidencja sprzętu</title>
+    <link rel="stylesheet" th:href="@{/css/styl.css}">
+</head>
+<body>
+
+<aside th:fragment="menu" class="menu">
+    <a th:href="@{/}" class="logo">
+        <span class="logo-znak">EZ</span>
+        <span class="logo-tekst">Ewidencja<br><small>zasobów IT</small></span>
+    </a>
+    <nav>
+        <a th:href="@{/}" th:classappend="${sciezka == '/'} ? 'aktywny'">Pulpit</a>
+        <a th:href="@{/sprzet}" th:classappend="${sciezka != null and #strings.startsWith(sciezka, '/sprzet')} ? 'aktywny'">Sprzęt</a>
+        <a th:href="@{/pracownicy}" th:classappend="${sciezka != null and #strings.startsWith(sciezka, '/pracownicy')} ? 'aktywny'">Pracownicy</a>
+        <a th:href="@{/dzialy}" th:classappend="${sciezka != null and #strings.startsWith(sciezka, '/dzialy')} ? 'aktywny'">Działy</a>
+        <a th:href="@{/przekazania}" th:classappend="${sciezka != null and #strings.startsWith(sciezka, '/przekazania')} ? 'aktywny'">Historia przekazań</a>
+    </nav>
+    <a th:href="@{/wydanie}" class="przycisk przycisk-wydaj">Wydaj sprzęt</a>
+    <form th:action="@{/wyloguj}" method="post" class="wyloguj">
+        <span sec:authentication="name">admin</span>
+        <button type="submit" class="link">Wyloguj</button>
+    </form>
+</aside>
+
+<div th:fragment="komunikaty">
+    <div class="komunikat sukces" th:if="${sukces}" th:text="${sukces}"></div>
+    <div class="komunikat blad" th:if="${blad}" th:text="${blad}"></div>
+</div>
+
+</body>
+</html>

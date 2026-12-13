@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Błąd')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek"><h1>Coś poszło nie tak</h1></header>
+        <div class="komunikat blad" th:text="${komunikat}">Błąd</div>
+        <a th:href="@{/}" class="przycisk drugorzedny">Wróć na pulpit</a>
+    </main>
+</div>
+</body>
+</html>

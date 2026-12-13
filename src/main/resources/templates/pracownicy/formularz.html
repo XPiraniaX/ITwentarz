@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head(${pracownik.id == null} ? 'Nowy pracownik' : 'Edycja pracownika')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <div>
+                <a th:href="@{/pracownicy}" class="okruszek">← Pracownicy</a>
+                <h1 th:text="${pracownik.id == null} ? 'Nowy pracownik' : 'Edycja: ' + ${pracownik.imieINazwisko}"></h1>
+            </div>
+        </header>
+        <form th:action="@{/pracownicy/zapisz}" th:object="${pracownik}" method="post" class="panel formularz siatka" novalidate>
+            <input type="hidden" th:field="*{id}">
+            <label>Imię *
+                <input type="text" th:field="*{imie}" th:errorclass="bledne">
+                <span class="blad-pola" th:errors="*{imie}"></span>
+            </label>
+            <label>Nazwisko *
+                <input type="text" th:field="*{nazwisko}" th:errorclass="bledne">
+                <span class="blad-pola" th:errors="*{nazwisko}"></span>
+            </label>
+            <label>Dział *
+                <select th:field="*{dzial}" th:errorclass="bledne">
+                    <option value="">Wybierz</option>
+                    <option th:each="d : ${dzialy}" th:value="${d.id}" th:text="${d.nazwa}"></option>
+                </select>
+                <span class="blad-pola" th:errors="*{dzial}"></span>
+            </label>
+            <label>Stanowisko
+                <input type="text" th:field="*{stanowisko}">
+            </label>
+            <label class="pelna">E-mail
+                <input type="email" th:field="*{email}" th:errorclass="bledne">
+                <span class="blad-pola" th:errors="*{email}"></span>
+            </label>
+            <div class="pelna przyciski">
+                <button type="submit" class="przycisk">Zapisz</button>
+                <a th:href="@{/pracownicy}" class="przycisk drugorzedny">Anuluj</a>
+            </div>
+        </form>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Działy')}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek"><h1>Działy</h1></header>
+        <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
+        <section class="panel">
+            <table class="tabela">
+                <thead><tr><th>Nazwa</th><th>Pracowników</th><th>Zmień nazwę</th></tr></thead>
+                <tbody>
+                <tr th:each="d : ${dzialy}">
+                    <td th:text="${d.nazwa}"></td>
+                    <td th:text="${liczby.get(d.id) ?: 0}"></td>
+                    <td>
+                        <form th:action="@{/dzialy/zapisz}" method="post" class="w-linii">
+                            <input type="hidden" name="id" th:value="${d.id}">
+                            <input type="text" name="nazwa" th:value="${d.nazwa}" required>
+                            <button type="submit" class="przycisk drugorzedny maly">Zapisz</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="panel">
+            <h2>Nowy dział</h2>
+            <form th:action="@{/dzialy/zapisz}" method="post" class="w-linii">
+                <input type="text" name="nazwa" placeholder="Nazwa działu" required>
+                <button type="submit" class="przycisk">Dodaj dział</button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

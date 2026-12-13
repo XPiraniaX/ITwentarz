@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Przekazanie ' + ${numer})}"></head>
+<body>
+<div class="uklad">
+    <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
+    <main class="tresc">
+        <header class="naglowek">
+            <div>
+                <a th:href="@{/przekazania}" class="okruszek">← Historia przekazań</a>
+                <h1 th:text="'Przekazanie ' + ${numer}"></h1>
+            </div>
+            <div class="przyciski">
+                <a th:href="@{/przekazania/{id}/protokol.pdf(id=${p.id})}" target="_blank" class="przycisk">Pobierz protokół PDF</a>
+                <a th:if="${p.aktywne}" th:href="@{/przekazania/{id}/zwrot(id=${p.id})}" class="przycisk drugorzedny">Zarejestruj zwrot</a>
+            </div>
+        </header>
+        <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
+        <div class="dwie-kolumny">
+            <section class="panel">
+                <h2>Urządzenie</h2>
+                <dl>
+                    <dt>Nazwa</dt><dd><a th:href="@{/sprzet/{id}(id=${p.sprzet.id})}" th:text="${p.sprzet.nazwa}"></a></dd>
+                    <dt>Nr inwentarzowy</dt><dd class="nr" th:text="${p.sprzet.numerInwentarzowy}"></dd>
+                    <dt>Nr seryjny</dt><dd class="nr" th:text="${p.sprzet.numerSeryjny}"></dd>
+                </dl>
+            </section>
+            <section class="panel">
+                <h2>Pracownik</h2>
+                <dl>
+                    <dt>Imię i nazwisko</dt><dd><a th:href="@{/pracownicy/{id}(id=${p.pracownik.id})}" th:text="${p.pracownik.imieINazwisko}"></a></dd>
+                    <dt>Dział</dt><dd th:text="${p.pracownik.dzial.nazwa}"></dd>
+                    <dt>Wydano</dt><dd th:text="${#temporals.format(p.dataWydania, 'dd.MM.yyyy HH:mm')}"></dd>
+                    <dt>Zwrócono</dt><dd th:text="${p.aktywne} ? 'jeszcze nie' : ${#temporals.format(p.dataZwrotu, 'dd.MM.yyyy HH:mm')} + ', ' + ${p.stanPrzyZwrocie.etykieta}"></dd>
+                    <dt th:if="${p.uwagi}">Uwagi</dt><dd th:if="${p.uwagi}" th:text="${p.uwagi}"></dd>
+                </dl>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

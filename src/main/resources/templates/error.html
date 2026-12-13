@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmenty/uklad :: head('Błąd')}"></head>
+<body class="strona-logowania">
+<main class="karta-logowania">
+    <h1>Nie znaleziono strony</h1>
+    <p class="cichy" th:text="'Kod błędu: ' + ${status}">Kod błędu</p>
+    <a th:href="@{/}" class="przycisk">Wróć na pulpit</a>
+</main>
+</body>
+</html>
