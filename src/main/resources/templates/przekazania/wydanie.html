@@ -5,7 +5,12 @@
 <div class="uklad">
     <aside th:replace="~{fragmenty/uklad :: menu}"></aside>
     <main class="tresc">
-        <header class="naglowek"><h1>Wydanie sprzętu</h1></header>
+        <header class="naglowek naglowek-formularza">
+            <div>
+                <a th:href="@{/przekazania}" class="okruszek">← Historia przekazań</a>
+                <h1>Wydanie sprzętu</h1>
+            </div>
+        </header>
         <div th:replace="~{fragmenty/uklad :: komunikaty}"></div>
         <form th:action="@{/wydanie}" method="post" class="panel formularz kroki">
             <div class="krok">
